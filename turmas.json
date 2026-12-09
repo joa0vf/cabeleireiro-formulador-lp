@@ -1,0 +1,55 @@
+{
+  "_como_editar": "Cada item de 'turmas' é uma turma à venda em /inscricao/. 'ativa': false esconde a turma. Preços em reais com ponto (1247.00). 'vagas' é o total; o site desconta os pagamentos aprovados. Na grade, cada bloco é: {\"hora\": \"08h30\", \"texto\": \"...\"} (horário), {\"topico\": \"...\"} (item com check) ou {\"grupo\": \"TÍTULO\", \"itens\": [\"...\"]} (etiquetas). Depois de editar no GitHub, o deploy automático publica em 1 minuto.",
+  "termos_url": "https://iepplataforma.com/termos",
+  "privacidade_url": "https://iepplataforma.com/privacidade",
+  "turmas": [
+    {
+      "id": "brasilia-2027-01",
+      "ativa": true,
+      "modalidade": "Curso presencial",
+      "titulo": "Curso Cabeleireiro Científico Formulador",
+      "cidade": "Brasília/DF",
+      "datas": "11 e 12/01/2027",
+      "horario": "08:00",
+      "local": "Comfort Hotel Taguatinga",
+      "endereco": "St. Hoteleiro, I S/N - Taguatinga, Brasília - DF, 70297-400",
+      "contato_local": "Contato do Hotel: 61 3048-8309",
+      "imagem": "/images/brasilia.jpg",
+      "vagas": 24,
+      "preco_pix": 1247.00,
+      "preco_cartao": 1487.00,
+      "max_parcelas": 12,
+      "bonus": "Cabeleireiro Científico Formulador - Nível Básico (curso online)",
+      "grade_intro": "Imersão presencial de 2 dias: ciência capilar + fabricação dos seus próprios produtos.",
+      "grade": [
+        {
+          "dia": "1º DIA — CIÊNCIA CAPILAR E TRATAMENTOS",
+          "blocos": [
+            { "hora": "08h30", "texto": "Credenciamento" },
+            { "hora": "09h00", "texto": "Início das aulas" },
+            { "topico": "Cargas opostas e reações hidrogênicas" },
+            { "topico": "Desmineralização e terapia quelante" },
+            { "topico": "Cabelos emborrachados e rígidos: fórmulas de tratamento" },
+            { "topico": "Alisamento ácido personalizado + neutralizantes" },
+            { "topico": "Descoloração e coloração sustentáveis (pó descolorante para cada tipo de cabelo)" },
+            { "grupo": "PRÁTICA DE FABRICAÇÃO", "itens": ["Sérum de hialurônico", "Ampolas mágicas", "Vela terapêutica", "Tônicos terapêuticos", "Umectante noturno"] },
+            { "hora": "19h00", "texto": "Encerramento do 1º dia" }
+          ]
+        },
+        {
+          "dia": "2º DIA — FORMULAÇÃO E CRIAÇÃO DE PRODUTOS",
+          "blocos": [
+            { "hora": "08h30", "texto": "Início das aulas" },
+            { "topico": "Extração das matérias-primas" },
+            { "topico": "Criação dos produtos e dos rótulos do zero" },
+            { "grupo": "FÓRMULAS QUÍMICAS", "itens": ["Alisamento de ATG", "Permanente afro", "Desprogressiva", "Loção onduladora"] },
+            { "grupo": "MÁSCARAS DE TRATAMENTO", "itens": ["Lisos", "Emborrachados", "Cacheados", "Com alisamento ácido", "Loiros sensibilizados"] },
+            { "grupo": "SHAMPOOS E FINALIZADORES", "itens": ["Shampoo terapêutico", "Shampoo hidratante", "Finalizador de cachos", "Ativador de cachos", "Leave-in 10 Benefícios"] },
+            { "hora": "19h00", "texto": "Encerramento da imersão" }
+          ]
+        }
+      ],
+      "observacoes": "☕ Coffee break incluso · 🍽️ Almoço às 12h30 (por conta do aluno) · 🎓 Certificado entregue em sala"
+    }
+  ]
+}

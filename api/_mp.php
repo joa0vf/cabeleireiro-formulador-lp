@@ -31,14 +31,10 @@ function mp_config(): array
         mp_fail_config('mp-config.php deve retornar um array.');
     }
 
-    foreach (['access_token', 'site_url', 'product'] as $key) {
+    foreach (['access_token', 'site_url'] as $key) {
         if (empty($loaded[$key])) {
             mp_fail_config("Campo obrigatório ausente em mp-config.php: {$key}");
         }
-    }
-    $price = $loaded['product']['price'] ?? null;
-    if (!is_numeric($price) || (float) $price <= 0) {
-        mp_fail_config('product.price deve ser um número maior que zero.');
     }
 
     $loaded['site_url'] = rtrim((string) $loaded['site_url'], '/');
@@ -130,6 +126,90 @@ function mp_log(string $message, array $context = []): void
         JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
     );
     @file_put_contents(mp_data_dir() . '/mercadopago.log', $line . PHP_EOL, FILE_APPEND | LOCK_EX);
+}
+
+/**
+ * Turmas à venda: lidas de turmas.json na raiz do site (public_html),
+ * arquivo editável pelo GitHub. Retorna ['config' => [...], 'turmas' => [id => turma]].
+ */
+function mp_turmas_data(): array
+{
+    static $data = null;
+    if ($data !== null) {
+        return $data;
+    }
+    $raw = @file_get_contents(dirname(__DIR__) . '/turmas.json');
+    $json = is_string($raw) ? json_decode($raw, true) : null;
+    if (!is_array($json) || !isset($json['turmas']) || !is_array($json['turmas'])) {
+        error_log('[mercadopago] turmas.json ausente ou inválido');
+        $json = ['turmas' => []];
+    }
+    $turmas = [];
+    foreach ($json['turmas'] as $t) {
+        if (!is_array($t) || empty($t['id']) || !preg_match('/^[a-z0-9-]{1,60}$/', (string) $t['id'])) {
+            continue;
+        }
+        $turmas[(string) $t['id']] = $t;
+    }
+    unset($json['turmas']);
+    return $data = ['config' => $json, 'turmas' => $turmas];
+}
+
+/** Turma ativa pelo id, ou null. */
+function mp_turma(string $id): ?array
+{
+    $t = mp_turmas_data()['turmas'][$id] ?? null;
+    return ($t !== null && !empty($t['ativa'])) ? $t : null;
+}
+
+/** Inscrições já pagas (aprovadas) de uma turma. */
+function mp_turma_aprovados(string $turmaId): int
+{
+    $count = 0;
+    foreach (glob(mp_data_dir('inscricoes') . '/*.json') ?: [] as $file) {
+        $r = json_decode((string) @file_get_contents($file), true);
+        if (is_array($r) && ($r['turma_id'] ?? '') === $turmaId && ($r['status'] ?? '') === 'approved') {
+            $count++;
+        }
+    }
+    return $count;
+}
+
+function mp_turma_vagas_restantes(array $turma): ?int
+{
+    if (!isset($turma['vagas']) || !is_numeric($turma['vagas'])) {
+        return null; // sem limite
+    }
+    return max(0, (int) $turma['vagas'] - mp_turma_aprovados((string) $turma['id']));
+}
+
+function mp_inscricao_path(string $externalReference): string
+{
+    return mp_data_dir('inscricoes') . '/' . preg_replace('/[^a-z0-9-]/', '', $externalReference) . '.json';
+}
+
+function mp_valid_cpf(string $cpf): bool
+{
+    $cpf = preg_replace('/\D/', '', $cpf);
+    if (strlen($cpf) !== 11 || preg_match('/^(\d)\1{10}$/', $cpf)) {
+        return false;
+    }
+    for ($t = 9; $t < 11; $t++) {
+        $sum = 0;
+        for ($i = 0; $i < $t; $i++) {
+            $sum += (int) $cpf[$i] * (($t + 1) - $i);
+        }
+        $digit = ((10 * $sum) % 11) % 10;
+        if ((int) $cpf[$t] !== $digit) {
+            return false;
+        }
+    }
+    return true;
+}
+
+function mp_brl(float $value): string
+{
+    return 'R$ ' . number_format($value, 2, ',', '.');
 }
 
 function mp_e(?string $value): string

@@ -140,6 +140,26 @@ fflush($fh);
 flock($fh, LOCK_UN);
 fclose($fh);
 
+// Atualiza a inscrição (dados do formulário) com o status do pagamento.
+$inscricao = null;
+$inscricaoFile = mp_inscricao_path($ref);
+if (is_file($inscricaoFile) && ($ih = fopen($inscricaoFile, 'c+')) !== false) {
+    flock($ih, LOCK_EX);
+    $inscricao = json_decode((string) stream_get_contents($ih), true);
+    if (is_array($inscricao)) {
+        $inscricao['status'] = $status;
+        $inscricao['payment_id'] = $payment['id'];
+        $inscricao['valor_pago'] = $record['amount'];
+        $inscricao['atualizada_em'] = gmdate('c');
+        ftruncate($ih, 0);
+        rewind($ih);
+        fwrite($ih, json_encode($inscricao, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        fflush($ih);
+    }
+    flock($ih, LOCK_UN);
+    fclose($ih);
+}
+
 mp_log('Status do pagamento atualizado', ['payment_id' => $payment['id'], 'from' => $previousStatus, 'to' => $status]);
 
 $notify = (string) ($config['notify_email'] ?? '');
@@ -158,6 +178,19 @@ if ($status === 'approved' && filter_var($notify, FILTER_VALIDATE_EMAIL)) {
         'E-mail do comprador: ' . ($record['payer_email'] ?? '-'),
         'Referência: ' . $ref,
     ];
+    if (is_array($inscricao)) {
+        array_push(
+            $lines,
+            '',
+            'Turma: ' . ($inscricao['turma'] ?? '-'),
+            'Nome: ' . ($inscricao['nome'] ?? '-'),
+            'E-mail: ' . ($inscricao['email'] ?? '-'),
+            'Telefone: ' . ($inscricao['telefone'] ?? '-'),
+            'CPF: ' . ($inscricao['cpf'] ?? '-'),
+            'Instagram: ' . (($inscricao['instagram'] ?? '') !== '' ? '@' . $inscricao['instagram'] : '-'),
+            'CEP / nº: ' . ($inscricao['endereco']['cep'] ?? '-') . ' / ' . ($inscricao['endereco']['numero'] ?? '-')
+        );
+    }
     @mail(
         $notify,
         $subject,

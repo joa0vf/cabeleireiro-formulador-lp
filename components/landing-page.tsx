@@ -28,7 +28,7 @@ const handleContactClick = () => {
 
 const handleCheckoutClick = () => {
     if (typeof window !== 'undefined' && (window as any).fbq) {
-        (window as any).fbq('track', 'InitiateCheckout');
+        (window as any).fbq('track', 'ViewContent', { content_name: 'Inscrição CCF' });
     }
 };
 
@@ -175,9 +175,8 @@ const Hero = () => {
             </p>
             <div className="pt-4 w-full sm:w-auto flex flex-col xl:flex-row gap-4 whitespace-nowrap">
               {/* Checkout Pro: o PHP cria o pagamento e redireciona para o Mercado Pago */}
-              <form action="/api/checkout.php" method="POST" className="w-full sm:w-auto">
-                <button
-                  type="submit"
+                <a
+                  href="/inscricao/"
                   data-mp-checkout-cta="checkout-pro"
                   onClick={handleCheckoutClick}
                   className="bg-[#009ee3] text-white pl-3 pr-8 py-3 rounded-full text-lg font-bold hover:bg-brand-dark transition-all shadow-lg shadow-[#009ee3]/30 transform hover:-translate-y-1 inline-flex items-center justify-center gap-3 w-full sm:w-auto cursor-pointer"
@@ -191,8 +190,7 @@ const Hero = () => {
                     className="h-10 w-10 shrink-0"
                   />
                   Pagar com Mercado Pago
-                </button>
-              </form>
+                </a>
               <a
                 href="https://api.whatsapp.com/send/?phone=5521985756901&text&type=phone_number&app_absent=0"
                 target="_blank"

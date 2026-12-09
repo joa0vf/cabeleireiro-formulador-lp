@@ -21,7 +21,7 @@ if ($payment !== null) {
 }
 
 $status = $payment['status'] ?? null;
-$retry = '<form action="checkout.php" method="POST"><button class="btn btn-primary" type="submit">Tentar pagar novamente</button></form>';
+$retry = '<a class="btn btn-primary" href="/inscricao/">Tentar pagar novamente</a>';
 
 switch ($status) {
     case 'approved':
@@ -41,7 +41,7 @@ switch ($status) {
         mp_render_page(
             'Pagamento em processamento',
             'Pagamento em processamento ⏳',
-            '<p>Recebemos seu pedido. Se você escolheu <strong>Pix</strong> ou <strong>boleto</strong>, conclua o pagamento para garantir a vaga.</p>'
+            '<p>Recebemos seu pedido. Se você escolheu <strong>Pix</strong>, conclua o pagamento para garantir a vaga.</p>'
                 . (!empty($payment['date_of_expiration'])
                     ? '<p>Pague até <strong>' . mp_e((new DateTimeImmutable((string) $payment['date_of_expiration']))
                         ->setTimezone(new DateTimeZone('America/Sao_Paulo'))->format('d/m/Y')) . '</strong>.</p>'
@@ -57,7 +57,7 @@ switch ($status) {
             'Pagamento não concluído',
             'Pagamento não concluído',
             '<p>O pagamento não foi aprovado ou foi cancelado. Nenhum valor foi cobrado.</p>'
-                . '<p>Você pode tentar novamente com outro meio de pagamento (Pix, cartão ou boleto).</p>',
+                . '<p>Você pode tentar novamente no Pix ou com outro cartão.</p>',
             $retry . mp_whatsapp_button('Olá! Tive problema para pagar a formação CCF pelo site.')
         );
 }

@@ -20,16 +20,10 @@ return [
     // Endereço público do site (sem barra no final).
     'site_url'       => 'https://ccformuladorj.com',
 
-    // O que está sendo vendido. O preço é definido SOMENTE aqui.
-    'product' => [
-        'id'               => 'formacao-ccf',
-        'title'            => 'Formação Cabeleireiro Científico Formulador',
-        'description'      => 'Formação Cabeleireiro Científico Formulador — Profª Neide Dólia',
-        'price'            => 10.00,   // valor provisório de teste; troque pelo valor real
-        'max_installments' => 12,
-    ],
+    // Turmas, preços e grade ficam em turmas.json (raiz do site), editável pelo GitHub.
+    // O preço cobrado vem SOMENTE de lá, lido no servidor.
 
-    // Dias para o comprador pagar boleto/Pix antes de vencer (mínimo 3).
+    // Dias para o comprador pagar o Pix antes de vencer (mínimo 3).
     'payment_expiration_days' => 3,
 
     // Nome que aparece na fatura do cartão (até 13 caracteres).
