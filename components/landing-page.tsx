@@ -32,6 +32,25 @@ const handleCheckoutClick = () => {
     }
 };
 
+const MercadoPagoButton = ({ className = '' }: { className?: string }) => (
+  <a
+    href="/inscricao/"
+    data-mp-checkout-cta="checkout-pro"
+    onClick={handleCheckoutClick}
+    className={`bg-[#009ee3] text-white pl-3 pr-8 py-3 rounded-full text-lg font-bold hover:bg-brand-dark transition-all shadow-lg shadow-[#009ee3]/30 inline-flex items-center justify-center gap-3 cursor-pointer ${className}`}
+  >
+    <Image
+      src="/images/mercadopago/mercadopago-icone.svg"
+      alt=""
+      aria-hidden="true"
+      width={40}
+      height={40}
+      className="h-10 w-10 shrink-0"
+    />
+    Pagar com Mercado Pago
+  </a>
+);
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = React.useState(false);
   const menuItems = ['Início', 'O Método', 'Quem Somos', 'Calendário', 'Dúvidas'];
@@ -625,23 +644,15 @@ const Testimonials = () => {
 };
 
 const Agenda = () => {
-  const events = [
-    { date: '26 e 27', month: 'JANEIRO', city: 'Rio de Janeiro, RJ', img: '/images/rio.jpg', isPast: true },
-    { date: '09 e 10', month: 'FEVEREIRO', city: 'Goiânia, Goiás', img: '/images/goiania.jpg', isPast: true },
-    { date: '16 e 17', month: 'MARÇO', city: 'Vitória, ES', img: '/images/vitoria.jpg', isPast: true },
-    { date: '13 e 14', month: 'ABRIL', city: 'Rio de Janeiro, RJ', img: '/images/rio.jpg', isPast: true },
-    { date: '13 e 14', month: 'JULHO', city: 'Rio de Janeiro, RJ', img: '/images/rio.jpg', isPast: true },
-    { date: '27 e 28', month: 'JULHO', city: 'Brasília, DF', img: '/images/brasilia.jpg', isPast: true },
-    { date: '14 e 15', month: 'SETEMBRO', city: 'Espírito Santo, ES', img: '/images/vitoria.jpg' },
-    { date: '05 e 06', month: 'OUTUBRO', city: 'Rio de Janeiro, RJ', img: '/images/rio.jpg' },
-    { date: '19 e 20', month: 'OUTUBRO', title: 'Magistral Rio de Janeiro', city: 'Rio de Janeiro, RJ', img: '/images/rio.jpg' },
+  const events: { date: string; month: string; city: string; img: string; title?: string; isPast?: boolean }[] = [
+    { date: '25 e 26', month: 'JANEIRO', city: 'Rio de Janeiro, RJ', img: '/images/rio.jpg' },
   ];
 
   return (
     <section id="calendario" className="py-24 bg-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-5xl md:text-7xl font-serif text-brand-dark text-center mb-16 uppercase tracking-tighter">
-          Agenda de 2026
+          Agenda de 2027
         </h2>
 
         <div className="space-y-6">
@@ -706,6 +717,9 @@ const Agenda = () => {
           >
             Reserve sua vaga agora
           </a>
+          <div className="mt-4">
+            <MercadoPagoButton />
+          </div>
         </div>
       </div>
     </section>
@@ -816,7 +830,7 @@ const Footer = () => {
               Garanta Sua Vaga No Curso Que Já Transformou A Carreira De Milhares De Profissionais No Brasil.
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row gap-4 lg:justify-end">
+          <div className="flex flex-col items-stretch sm:items-center lg:items-end gap-4">
             <a
               href="https://api.whatsapp.com/send/?phone=5521985756901&text&type=phone_number&app_absent=0"
               target="_blank"
@@ -826,6 +840,7 @@ const Footer = () => {
             >
               Fale Conosco no WhatsApp
             </a>
+            <MercadoPagoButton />
           </div>
         </div>
 
