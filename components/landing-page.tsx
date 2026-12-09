@@ -830,17 +830,17 @@ const Footer = () => {
               Garanta Sua Vaga No Curso Que Já Transformou A Carreira De Milhares De Profissionais No Brasil.
             </p>
           </div>
-          <div className="flex flex-col items-stretch sm:items-center lg:items-end gap-4">
+          <div className="flex flex-col items-stretch gap-4 w-full max-w-sm lg:ml-auto">
             <a
               href="https://api.whatsapp.com/send/?phone=5521985756901&text&type=phone_number&app_absent=0"
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleContactClick}
-              className="bg-brand-green text-white px-10 py-4 rounded-full font-bold hover:bg-white hover:text-brand-dark transition-all text-center"
+              className="bg-brand-green text-white px-10 py-4 rounded-full text-lg font-bold hover:bg-white hover:text-brand-dark transition-all text-center w-full"
             >
               Fale Conosco no WhatsApp
             </a>
-            <MercadoPagoButton />
+            <MercadoPagoButton className="w-full" />
           </div>
         </div>
 
