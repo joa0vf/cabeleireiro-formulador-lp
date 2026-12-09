@@ -173,15 +173,23 @@ const Hero = () => {
             <p className="text-base md:text-lg text-brand-dark/70 max-w-md leading-relaxed text-pretty">
               Domine a cosmetologia capilar, crie fórmulas personalizadas e eleve sua carreira com o Método CCF.
             </p>
-            <div className="pt-4 w-full sm:w-auto flex flex-col sm:flex-row gap-4">
+            <div className="pt-4 w-full sm:w-auto flex flex-col xl:flex-row gap-4 whitespace-nowrap">
               {/* Checkout Pro: o PHP cria o pagamento e redireciona para o Mercado Pago */}
               <form action="/api/checkout.php" method="POST" className="w-full sm:w-auto">
                 <button
                   type="submit"
                   data-mp-checkout-cta="checkout-pro"
                   onClick={handleCheckoutClick}
-                  className="bg-[#009ee3] text-white px-10 py-4 rounded-full text-lg font-bold hover:bg-brand-dark transition-all shadow-lg shadow-[#009ee3]/30 transform hover:-translate-y-1 inline-block w-full sm:w-auto cursor-pointer"
+                  className="bg-[#009ee3] text-white pl-3 pr-8 py-3 rounded-full text-lg font-bold hover:bg-brand-dark transition-all shadow-lg shadow-[#009ee3]/30 transform hover:-translate-y-1 inline-flex items-center justify-center gap-3 w-full sm:w-auto cursor-pointer"
                 >
+                  <Image
+                    src="/images/mercadopago/mercadopago-icone.svg"
+                    alt=""
+                    aria-hidden="true"
+                    width={40}
+                    height={40}
+                    className="h-10 w-10 shrink-0"
+                  />
                   Pagar com Mercado Pago
                 </button>
               </form>
@@ -194,6 +202,16 @@ const Hero = () => {
               >
                 Fale-conosco
               </a>
+            </div>
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-sm text-brand-dark/60">
+              <span>Pix, cartão em até 12x ou boleto · Pagamento seguro via</span>
+              <Image
+                src="/images/mercadopago/mercadopago-logo.svg"
+                alt="Mercado Pago"
+                width={58}
+                height={28}
+                className="h-7 w-auto"
+              />
             </div>
           </motion.div>
         </div>

@@ -42,6 +42,10 @@ switch ($status) {
             'Pagamento em processamento',
             'Pagamento em processamento ⏳',
             '<p>Recebemos seu pedido. Se você escolheu <strong>Pix</strong> ou <strong>boleto</strong>, conclua o pagamento para garantir a vaga.</p>'
+                . (!empty($payment['date_of_expiration'])
+                    ? '<p>Pague até <strong>' . mp_e((new DateTimeImmutable((string) $payment['date_of_expiration']))
+                        ->setTimezone(new DateTimeZone('America/Sao_Paulo'))->format('d/m/Y')) . '</strong>.</p>'
+                    : '')
                 . '<p>Assim que o Mercado Pago confirmar, você recebe a confirmação por e-mail.</p>'
                 . '<p>Nº do pagamento: <strong>' . mp_e((string) $payment['id']) . '</strong></p>',
             mp_whatsapp_button('Olá! Fiz o pagamento da formação CCF e está em processamento. Pagamento nº ' . $payment['id'])

@@ -29,6 +29,9 @@ return [
         'max_installments' => 12,
     ],
 
+    // Dias para o comprador pagar boleto/Pix antes de vencer (mínimo 3).
+    'payment_expiration_days' => 3,
+
     // Nome que aparece na fatura do cartão (até 13 caracteres).
     'statement_descriptor' => 'CCFORMULADOR',
 

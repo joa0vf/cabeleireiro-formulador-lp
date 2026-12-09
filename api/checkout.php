@@ -28,6 +28,12 @@ if ($origin !== '' && strcasecmp(rtrim($origin, '/'), $siteUrl) !== 0
 $product = $config['product'];
 $externalReference = 'ccf-' . bin2hex(random_bytes(8));
 
+// Prazo para pagar com boleto/Pix (o Mercado Pago recomenda no mínimo 3 dias).
+$expirationDays = max(3, (int) ($config['payment_expiration_days'] ?? 3));
+$paymentExpiresAt = (new DateTimeImmutable('now', new DateTimeZone('America/Sao_Paulo')))
+    ->modify("+{$expirationDays} days")
+    ->setTime(23, 59, 59);
+
 $preference = [
     'items' => [[
         'id'          => (string) ($product['id'] ?? 'formacao-ccf'),
@@ -45,6 +51,7 @@ $preference = [
     ],
     'notification_url'     => $siteUrl . '/api/webhook.php?source_news=webhooks',
     'external_reference'   => $externalReference,
+    'date_of_expiration'   => $paymentExpiresAt->format('Y-m-d\TH:i:s.vP'),
     'statement_descriptor' => (string) ($config['statement_descriptor'] ?? 'CCFORMULADOR'),
     'payment_methods'      => [
         'installments' => max(1, min(12, (int) ($product['max_installments'] ?? 12))),
