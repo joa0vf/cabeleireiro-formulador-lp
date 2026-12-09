@@ -7,11 +7,20 @@ RedirectMatch 404 ^/(\.git|\.github|\.claude|\.next|out|node_modules|app|compone
 RedirectMatch 404 ^/(package(-lock)?\.json|tsconfig\.json|metadata\.json|README\.md|\.env.*|\.eslintrc\.json|\.gitignore)$
 RedirectMatch 404 \.(ts|tsx|mjs)$
 
-# HTML sempre revalidado: sem isso o navegador reaproveita a versão antiga
-# ao clicar no link (só o F5 força a atualização). Os arquivos de _next/ têm
-# nome com hash, então podem continuar em cache.
+# HTML nunca fica em cache (navegador, CDN ou LiteSpeed da Hostinger): sem isso
+# o visitante via a versão antiga, sem o botão do Mercado Pago, na primeira
+# visita; só o F5 atualizava. Os arquivos de _next/ têm nome com hash e
+# continuam em cache.
 <IfModule mod_headers.c>
-  <FilesMatch "\.html$">
-    Header set Cache-Control "no-cache, must-revalidate"
+  <FilesMatch "\.(html|txt)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
   </FilesMatch>
+  <FilesMatch "\.php$">
+    Header set Cache-Control "no-store"
+  </FilesMatch>
+</IfModule>
+<IfModule LiteSpeed>
+  CacheDisable public /
 </IfModule>
