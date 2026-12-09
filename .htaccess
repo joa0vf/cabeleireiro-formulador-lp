@@ -6,3 +6,12 @@ Options -Indexes
 RedirectMatch 404 ^/(\.git|\.github|\.claude|\.next|out|node_modules|app|components|hooks|lib|public)(/|$)
 RedirectMatch 404 ^/(package(-lock)?\.json|tsconfig\.json|metadata\.json|README\.md|\.env.*|\.eslintrc\.json|\.gitignore)$
 RedirectMatch 404 \.(ts|tsx|mjs)$
+
+# HTML sempre revalidado: sem isso o navegador reaproveita a versão antiga
+# ao clicar no link (só o F5 força a atualização). Os arquivos de _next/ têm
+# nome com hash, então podem continuar em cache.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
