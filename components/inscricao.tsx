@@ -288,7 +288,10 @@ function FormularioPagamento({ turma, termosUrl, privacidadeUrl }: { turma: Turm
   const parcelas = Math.max(1, Math.min(12, turma.max_parcelas ?? 12));
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    const metodo = ((e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null)?.value;
+    const metodo = ((e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null)?.value === "cartao" ? "cartao" : "pix";
+    // Grava a forma escolhida num campo oculto: botão desativado não é enviado pelo navegador.
+    const campoMetodo = e.currentTarget.elements.namedItem("metodo") as HTMLInputElement | null;
+    if (campoMetodo) campoMetodo.value = metodo;
     const problema =
       f.nome.trim().split(/\s+/).length < 2 ? 'Informe seu nome completo (nome e sobrenome).'
       : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim()) ? 'Informe um e-mail válido.'
@@ -299,7 +302,7 @@ function FormularioPagamento({ turma, termosUrl, privacidadeUrl }: { turma: Turm
       : '';
     if (problema) { e.preventDefault(); setErro(problema); return; }
     setErro('');
-    setEnviando(true);
+    setTimeout(() => setEnviando(true), 0);
     trackFb('InitiateCheckout', { value: metodo === 'pix' ? turma.preco_pix : turma.preco_cartao, currency: 'BRL', content_name: turma.titulo });
     // Se o usuário voltar do Mercado Pago pelo botão "voltar", reativa os botões.
     window.addEventListener('pageshow', () => setEnviando(false), { once: true });
@@ -313,6 +316,7 @@ function FormularioPagamento({ turma, termosUrl, privacidadeUrl }: { turma: Turm
     <aside id="pagamento" className="lg:sticky lg:top-6 scroll-mt-4">
       <form action="/api/checkout.php" method="POST" onSubmit={onSubmit} noValidate className="bg-white rounded-3xl shadow-sm p-5 sm:p-7 space-y-5">
         <input type="hidden" name="turma" value={turma.id} />
+        <input type="hidden" name="metodo" defaultValue="pix" />
         <input type="hidden" name="rua" value={f.rua} />
         <input type="hidden" name="bairro" value={f.bairro} />
         <input type="hidden" name="cidade" value={f.cidade} />
@@ -390,11 +394,11 @@ function FormularioPagamento({ turma, termosUrl, privacidadeUrl }: { turma: Turm
         {erro && <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3">{erro}</p>}
 
         <div className="space-y-3">
-          <button type="submit" name="metodo" value="pix" disabled={enviando || esgotada}
+          <button type="submit" value="pix" disabled={enviando || esgotada}
             className="w-full bg-brand-green hover:bg-brand-dark text-white font-bold py-4 rounded-2xl transition-colors disabled:opacity-60 cursor-pointer disabled:cursor-not-allowed">
             Pagar no Pix · {brl(turma.preco_pix)}
           </button>
-          <button type="submit" name="metodo" value="cartao" disabled={enviando || esgotada}
+          <button type="submit" value="cartao" disabled={enviando || esgotada}
             className="w-full bg-[#009ee3] hover:bg-[#0080b8] text-white font-bold py-4 rounded-2xl transition-colors disabled:opacity-60 cursor-pointer disabled:cursor-not-allowed">
             Pagar no cartão · {brl(turma.preco_cartao)} <span className="font-normal">(até {parcelas}x)</span>
           </button>
