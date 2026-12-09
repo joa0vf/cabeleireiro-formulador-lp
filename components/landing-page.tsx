@@ -26,6 +26,12 @@ const handleContactClick = () => {
     }
 };
 
+const handleCheckoutClick = () => {
+    if (typeof window !== 'undefined' && (window as any).fbq) {
+        (window as any).fbq('track', 'InitiateCheckout');
+    }
+};
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = React.useState(false);
   const menuItems = ['Início', 'O Método', 'Quem Somos', 'Calendário', 'Dúvidas'];
@@ -167,7 +173,18 @@ const Hero = () => {
             <p className="text-base md:text-lg text-brand-dark/70 max-w-md leading-relaxed text-pretty">
               Domine a cosmetologia capilar, crie fórmulas personalizadas e eleve sua carreira com o Método CCF.
             </p>
-            <div className="pt-4 w-full sm:w-auto">
+            <div className="pt-4 w-full sm:w-auto flex flex-col sm:flex-row gap-4">
+              {/* Checkout Pro: o PHP cria o pagamento e redireciona para o Mercado Pago */}
+              <form action="/api/checkout.php" method="POST" className="w-full sm:w-auto">
+                <button
+                  type="submit"
+                  data-mp-checkout-cta="checkout-pro"
+                  onClick={handleCheckoutClick}
+                  className="bg-[#009ee3] text-white px-10 py-4 rounded-full text-lg font-bold hover:bg-brand-dark transition-all shadow-lg shadow-[#009ee3]/30 transform hover:-translate-y-1 inline-block w-full sm:w-auto cursor-pointer"
+                >
+                  Pagar com Mercado Pago
+                </button>
+              </form>
               <a
                 href="https://api.whatsapp.com/send/?phone=5521985756901&text&type=phone_number&app_absent=0"
                 target="_blank"

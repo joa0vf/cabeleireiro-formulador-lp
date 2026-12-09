@@ -29,3 +29,8 @@ yarn-error.log*
 
 # Coverage
 coverage/
+
+# Mercado Pago: credenciais ficam fora do repositório
+mp-config.php
+mp-data/
+.mp-integrate-progress.md

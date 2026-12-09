@@ -1,0 +1,8 @@
+# Hostinger: o deploy por Git publica o repositório inteiro em public_html.
+# Esconde código-fonte, configuração e histórico Git; o site estático
+# (index.html, _next/, images/, videos/...) e api/ continuam acessíveis.
+Options -Indexes
+
+RedirectMatch 404 ^/(\.git|\.github|\.claude|\.next|out|node_modules|app|components|hooks|lib|public)(/|$)
+RedirectMatch 404 ^/(package(-lock)?\.json|tsconfig\.json|metadata\.json|README\.md|\.env.*|\.eslintrc\.json|\.gitignore)$
+RedirectMatch 404 \.(ts|tsx|mjs)$

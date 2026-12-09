@@ -1,0 +1,6 @@
+# Somente os 3 endpoints públicos podem ser acessados.
+Options -Indexes
+
+<FilesMatch "^(_mp\.php|mp-config.*\.php|.*\.log|.*\.json)$">
+    Require all denied
+</FilesMatch>
