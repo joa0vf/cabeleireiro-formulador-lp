@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
+import { carregarTurmas } from '@/lib/turmas';
 import { Calendar, MapPin, Gift, CheckCircle2, Clock, Lock, ArrowLeft, Users } from 'lucide-react';
 
 // ── Tipos (espelham turmas.json) ────────────────────────────────────────────
@@ -77,22 +78,11 @@ export default function Inscricao() {
 
   useEffect(() => {
     const carregar = async () => {
-      // turmas.php traz as vagas restantes; turmas.json é o plano B (mesmo conteúdo, sem contagem).
-      for (const url of ['/api/turmas.php', '/turmas.json']) {
-        try {
-          const r = await fetch(url, { cache: 'no-store' });
-          if (!r.ok) continue;
-          const j = await r.json();
-          const turmas: Turma[] = (j.turmas || []).filter((t: any) => t && t.id && t.ativa !== false);
-          setDados({ ...j, turmas });
-          const pedida = new URLSearchParams(window.location.search).get('turma');
-          setTurmaId(turmas.find((t) => t.id === pedida)?.id || turmas[0]?.id || '');
-          return;
-        } catch {
-          /* tenta o próximo */
-        }
-      }
-      setErroCarga(true);
+      const d = await carregarTurmas<Dados>();
+      if (!d) { setErroCarga(true); return; }
+      setDados(d);
+      const pedida = new URLSearchParams(window.location.search).get('turma');
+      setTurmaId(d.turmas.find((t) => t.id === pedida)?.id || d.turmas[0]?.id || '');
     };
     carregar();
   }, []);
