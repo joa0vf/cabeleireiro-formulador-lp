@@ -165,7 +165,7 @@ const Hero = () => {
           >
             <div className="relative z-10 w-full flex justify-center mt-8 lg:mt-0">
               <Image
-                src="/images/neide_dolia.png"
+                src="/images/neide_dolia.webp"
                 alt="Profª Neide Dólia - Cabeleireiro Científico Formulador"
                 width={800}
                 height={1000}
@@ -393,18 +393,18 @@ const About = () => {
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-4">
                 <div className="rounded-2xl overflow-hidden aspect-square relative shadow-lg">
-                  <Image src="/images/turma1.jpg" alt="Equipe CCF" fill className="object-cover" referrerPolicy="no-referrer" />
+                  <Image src="/images/turma1.webp" alt="Equipe CCF" fill className="object-cover" referrerPolicy="no-referrer" />
                 </div>
                 <div className="rounded-2xl overflow-hidden aspect-[3/4] relative shadow-lg">
-                  <Image src="/images/turma2.jpg" alt="Alunos CCF" fill className="object-cover" referrerPolicy="no-referrer" />
+                  <Image src="/images/turma2.webp" alt="Alunos CCF" fill className="object-cover" referrerPolicy="no-referrer" />
                 </div>
               </div>
               <div className="space-y-4 pt-8">
                 <div className="rounded-2xl overflow-hidden aspect-[3/4] relative shadow-lg">
-                  <Image src="/images/turma3.jpg" alt="Alunos CCF" fill className="object-cover" referrerPolicy="no-referrer" />
+                  <Image src="/images/turma3.webp" alt="Alunos CCF" fill className="object-cover" referrerPolicy="no-referrer" />
                 </div>
                 <div className="rounded-2xl overflow-hidden aspect-square relative shadow-lg">
-                  <Image src="/images/turma4.jpg" alt="Alunos em Aula" fill className="object-cover" referrerPolicy="no-referrer" />
+                  <Image src="/images/turma4.webp" alt="Alunos em Aula" fill className="object-cover" referrerPolicy="no-referrer" />
                 </div>
               </div>
             </div>
@@ -432,7 +432,7 @@ const IEPSection = () => {
           >
             <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl">
               <Image
-                src="/images/keyla_sampaio.png"
+                src="/images/keyla_sampaio.webp"
                 alt="Keyla Sampaio - CEO IEP"
                 width={800}
                 height={1000}
@@ -561,7 +561,7 @@ const Method = () => {
           className="rounded-3xl overflow-hidden aspect-video relative shadow-2xl mb-20 border border-white/20"
         >
           <Image
-            src="/images/foto-metodo-neide.jpg"
+            src="/images/foto-metodo-neide.webp"
             alt="O Método em Prática - Profª Neide Dólia"
             fill
             className="object-cover"
@@ -604,7 +604,7 @@ const MethodBooksBanner = () => {
     <section aria-label="Livros e métodos CCF" className="bg-brand-bg">
       <div className="mx-auto max-w-[1920px]">
         <Image
-          src="/images/banner-metodo-livros.png"
+          src="/images/banner-metodo-livros.webp"
           alt="Conhecimento que transforma: livros Método Loiro Sustentável e Cabeleireiro Científico Formulador"
           width={1920}
           height={1080}
@@ -630,6 +630,7 @@ const Testimonials = () => {
           className="relative aspect-video overflow-hidden rounded-2xl border border-brand-dark/10 bg-black shadow-[0_24px_70px_rgba(0,77,38,0.16)] sm:rounded-[2rem]"
         >
           <iframe
+            loading="lazy"
             src="https://www.youtube.com/embed/ZYZm5ZWoft8?rel=0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
