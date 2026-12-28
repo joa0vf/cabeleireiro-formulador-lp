@@ -222,7 +222,7 @@ const Hero = () => {
               </a>
             </div>
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-sm text-brand-dark/60">
-              <span>Pix, cartão em até 12x ou boleto · Pagamento seguro via</span>
+              <span>Pix ou cartão em até 12x · Pagamento seguro via</span>
               <Image
                 src="/images/mercadopago/mercadopago-logo.svg"
                 alt="Mercado Pago"
