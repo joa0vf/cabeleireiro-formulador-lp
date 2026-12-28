@@ -1,11 +1,12 @@
 {
-  "_como_editar": "Cada item de 'turmas' é uma turma à venda em /inscricao/. 'ativa': false esconde a turma. Preços em reais com ponto (1247.00). 'vagas' é o total; o site desconta os pagamentos aprovados. Na grade, cada bloco é: {\"hora\": \"08h30\", \"texto\": \"...\"} (horário), {\"topico\": \"...\"} (item com check) ou {\"grupo\": \"TÍTULO\", \"itens\": [\"...\"]} (etiquetas). Depois de editar no GitHub, o deploy automático publica em 1 minuto.",
+  "_como_editar": "Cada item de 'turmas' é uma turma à venda em /inscricao/. 'ativa': false esconde a turma. 'encerra_em' é obrigatório: dia e hora de Brasília em que a venda fecha sozinha, no formato \"AAAA-MM-DD HH:MM\" (sem ele, ou com formato errado, a turma não aparece). Preços em reais com ponto (1247.00). 'vagas' é o total; o site desconta os pagamentos aprovados. Na grade, cada bloco é: {\"hora\": \"08h30\", \"texto\": \"...\"} (horário), {\"topico\": \"...\"} (item com check) ou {\"grupo\": \"TÍTULO\", \"itens\": [\"...\"]} (etiquetas). Depois de editar no GitHub, o deploy automático publica em 1 minuto.",
   "termos_url": "https://iepplataforma.com/termos",
   "privacidade_url": "https://iepplataforma.com/privacidade",
   "turmas": [
     {
       "id": "rio-2027-01",
       "ativa": true,
+      "encerra_em": "2027-01-25 08:00",
       "modalidade": "Curso presencial",
       "titulo": "Curso Cabeleireiro Científico Formulador",
       "cidade": "Rio de Janeiro/RJ",
