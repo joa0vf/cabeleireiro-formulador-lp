@@ -155,11 +155,40 @@ function mp_turmas_data(): array
     return $data = ['config' => $json, 'turmas' => $turmas];
 }
 
-/** Turma ativa pelo id, ou null. */
+/**
+ * Momento em que a venda da turma fecha ('encerra_em', horário de Brasília),
+ * ou null se o campo estiver ausente ou inválido.
+ */
+function mp_turma_encerra_em(array $turma): ?DateTimeImmutable
+{
+    $valor = $turma['encerra_em'] ?? null;
+    if (!is_string($valor)) {
+        return null;
+    }
+    $data = DateTimeImmutable::createFromFormat('!Y-m-d H:i', $valor, new DateTimeZone('America/Sao_Paulo'));
+    // A comparação recusa datas impossíveis (ex.: 31/02), que o PHP "corrigiria" sozinho.
+    return ($data !== false && $data->format('Y-m-d H:i') === $valor) ? $data : null;
+}
+
+/** Turma à venda: ativa e antes de 'encerra_em'. Sem data válida, não vende. */
+function mp_turma_aberta(array $turma, ?DateTimeImmutable $agora = null): bool
+{
+    if (empty($turma['ativa'])) {
+        return false;
+    }
+    $encerraEm = mp_turma_encerra_em($turma);
+    if ($encerraEm === null) {
+        error_log('[mercadopago] encerra_em ausente ou inválido na turma ' . ($turma['id'] ?? '?'));
+        return false;
+    }
+    return ($agora ?? new DateTimeImmutable('now')) < $encerraEm;
+}
+
+/** Turma à venda pelo id, ou null. */
 function mp_turma(string $id): ?array
 {
     $t = mp_turmas_data()['turmas'][$id] ?? null;
-    return ($t !== null && !empty($t['ativa'])) ? $t : null;
+    return ($t !== null && mp_turma_aberta($t)) ? $t : null;
 }
 
 /** Inscrições já pagas (aprovadas) de uma turma. */
