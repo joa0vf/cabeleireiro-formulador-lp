@@ -127,6 +127,14 @@ $paymentExpiresAt = (new DateTimeImmutable('now', new DateTimeZone('America/Sao_
     ->modify("+{$expirationDays} days")
     ->setTime(23, 59, 59);
 
+// Nada pode ser pago depois que a venda da turma encerra. O Mercado Pago exige
+// pelo menos 30 minutos de prazo no Pix, por isso o piso de 35 minutos.
+$turmaEncerraEm = mp_turma_encerra_em($turma);
+$paymentExpiresAt = max(
+    min($paymentExpiresAt, $turmaEncerraEm),
+    new DateTimeImmutable('+35 minutes', new DateTimeZone('America/Sao_Paulo'))
+);
+
 // Trava a forma de pagamento escolhida (o preço depende dela).
 // Obs.: o Mercado Pago não permite excluir "account_money" (saldo em conta).
 $excluded = $metodo === 'pix'
@@ -159,6 +167,8 @@ $preference = [
     'notification_url'     => $siteUrl . '/api/webhook.php?source_news=webhooks',
     'external_reference'   => $externalReference,
     'date_of_expiration'   => $paymentExpiresAt->format('Y-m-d\TH:i:s.vP'),
+    'expires'              => true,
+    'expiration_date_to'   => $turmaEncerraEm->format('Y-m-d\TH:i:s.vP'),
     'statement_descriptor' => (string) ($config['statement_descriptor'] ?? 'CCFORMULADOR'),
     'payment_methods'      => [
         'excluded_payment_types' => array_map(static fn ($id) => ['id' => $id], $excluded),

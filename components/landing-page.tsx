@@ -18,6 +18,7 @@ import {
   Minus
 } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
+import { carregarTurmas } from '@/lib/turmas';
 
 // --- Helpers ---
 const handleContactClick = () => {
@@ -645,9 +646,18 @@ const Testimonials = () => {
 };
 
 const Agenda = () => {
-  const events: { date: string; month: string; city: string; img: string; title?: string; isPast?: boolean }[] = [
-    { date: '25 e 26', month: 'JANEIRO', city: 'Rio de Janeiro, RJ', img: '/images/rio.jpg' },
+  // null enquanto não se sabe quais turmas estão à venda (ou se a consulta falhar).
+  const [abertas, setAbertas] = useState<string[] | null>(null);
+  React.useEffect(() => {
+    carregarTurmas().then((d) => d && setAbertas(d.turmas.map((t) => t.id)));
+  }, []);
+
+  // turmaId é o "id" da turma em turmas.json: quando a venda encerra lá, o card encerra aqui.
+  const turmas: { turmaId: string; date: string; month: string; city: string; img: string; title?: string }[] = [
+    { turmaId: 'rio-2027-01', date: '25 e 26', month: 'JANEIRO', city: 'Rio de Janeiro, RJ', img: '/images/rio.jpg' },
   ];
+  const events = turmas.map((t) => ({ ...t, isPast: abertas !== null && !abertas.includes(t.turmaId) }));
+  const temTurmaAberta = events.some((e) => !e.isPast);
 
   return (
     <section id="calendario" className="py-24 bg-white">
@@ -674,7 +684,7 @@ const Agenda = () => {
                 </div>
               ) : (
                 <div className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 md:translate-x-0 md:top-4 md:right-6 bg-brand-dark/10 text-brand-dark/60 px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase z-10">
-                  Realizado
+                  Inscrições encerradas
                 </div>
               )}
 
@@ -716,11 +726,13 @@ const Agenda = () => {
             onClick={handleContactClick}
             className="bg-brand-green text-white px-12 py-5 rounded-full text-lg font-bold hover:bg-brand-dark transition-all shadow-xl shadow-brand-green/20 uppercase tracking-widest inline-block"
           >
-            Reserve sua vaga agora
+            {temTurmaAberta ? 'Reserve sua vaga agora' : 'Avise-me da próxima turma'}
           </a>
-          <div className="mt-4">
-            <MercadoPagoButton />
-          </div>
+          {temTurmaAberta && (
+            <div className="mt-4">
+              <MercadoPagoButton />
+            </div>
+          )}
         </div>
       </div>
     </section>

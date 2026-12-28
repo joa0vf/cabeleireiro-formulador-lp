@@ -1,7 +1,7 @@
 <?php
 /**
  * GET /api/turmas.php
- * Turmas ativas (de turmas.json) com as vagas restantes, para a página /inscricao/.
+ * Turmas à venda (de turmas.json: ativas e ainda não encerradas) com as vagas restantes, para a página /inscricao/.
  */
 declare(strict_types=1);
 require __DIR__ . '/_mp.php';
@@ -12,7 +12,7 @@ header('Cache-Control: no-store, max-age=0');
 $data = mp_turmas_data();
 $turmas = [];
 foreach ($data['turmas'] as $turma) {
-    if (empty($turma['ativa'])) {
+    if (!mp_turma_aberta($turma)) {
         continue;
     }
     $turma['vagas_restantes'] = mp_turma_vagas_restantes($turma);
